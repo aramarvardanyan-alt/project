@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ադմինի մուտք | EV Charging</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="admin-login-container">
+
+    <div class="admin-login-icon">⚡</div>
+
+    <h1>Ադմինիստրատորի մուտք</h1>
+
+    <p class="admin-login-description">
+        Բարի գալուստ EV Charging կառավարման համակարգ
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('admin_login') }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label>Օգտանուն</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Մուտքագրիր օգտանունը"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Գաղտնաբառ</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Մուտքագրիր գաղտնաբառը"
+                   required>
+        </div>
+
+        <button type="submit" class="admin-login-btn">
+            Մուտք գործել
+        </button>
+
+    </form>
+
+    <a href="/" class="back-link">
+        ← Վերադառնալ գլխավոր էջ
+    </a>
+
+</div>
+
+</body>
+</html>

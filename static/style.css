@@ -1,0 +1,1630 @@
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fa;
+    color: #1e293b;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: linear-gradient(120deg, #102a43, #075b59);
+    color: white;
+    padding: 20px 6%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+.header-content {
+    max-width: 1450px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.13);
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo p {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 3px;
+}
+
+.header-label {
+    background: rgba(255,255,255,0.12);
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.online-dot {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    background: #35d399;
+    border-radius: 50%;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.main-container {
+    max-width: 1450px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+
+/* =========================
+   WELCOME SECTION
+========================= */
+
+.welcome-section {
+    margin-bottom: 25px;
+}
+
+.welcome-label {
+    color: #07866e;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.welcome-section h2,
+.section-heading h2 {
+    color: #102a43;
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.welcome-description,
+.section-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 21px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid #edf1f5;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.035);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 23px;
+}
+
+.stat-icon.green {
+    background: #e0f7ed;
+}
+
+.stat-icon.blue {
+    background: #e6f0ff;
+}
+
+.stat-icon.orange {
+    background: #fff1df;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.stat-card h3 {
+    font-size: 18px;
+    color: #102a43;
+}
+
+
+/* =========================
+   DASHBOARD LAYOUT
+========================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+    margin-bottom: 45px;
+}
+
+.sidebar,
+.map-panel {
+    background: white;
+    border-radius: 17px;
+    padding: 22px;
+    border: 1px solid #e9eef4;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.045);
+}
+
+.panel-title {
+    margin-bottom: 20px;
+}
+
+.panel-title h3 {
+    color: #102a43;
+    font-size: 19px;
+}
+
+.panel-title p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+
+/* =========================
+   MAP BUTTONS
+========================= */
+
+.map-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 18px;
+}
+
+.location-btn,
+.clear-btn,
+.route-btn {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 15px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.location-btn {
+    background: #087e68;
+    color: white;
+}
+
+.location-btn:hover,
+.route-btn:hover {
+    background: #066653;
+    transform: translateY(-2px);
+}
+
+.clear-btn {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.clear-btn:hover {
+    background: #e2e8f0;
+}
+
+.route-btn {
+    background: #087e68;
+    color: white;
+    margin-top: 15px;
+}
+
+.route-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+
+/* =========================
+   HINT BOX
+========================= */
+
+.hint-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    background: #eff8f6;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.hint-box p {
+    color: #54716d;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   NEAREST STATION
+========================= */
+
+.nearest-card {
+    background: #f7fafc;
+    border: 1px solid #e4edf0;
+    border-radius: 13px;
+    padding: 17px;
+    overflow-wrap: anywhere;
+}
+
+.nearest-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.nearest-heading span {
+    font-size: 20px;
+}
+
+.nearest-heading h3 {
+    font-size: 15px;
+    color: #087e68;
+}
+
+.nearest-card h2 {
+    font-size: 18px;
+    color: #102a43;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.nearest-card p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 5px;
+}
+
+.route-info {
+    background: #e5f4f0;
+    border-radius: 9px;
+    padding: 10px;
+    margin-top: 12px;
+}
+
+
+/* =========================
+   MAP PANEL
+========================= */
+
+.map-panel {
+    min-width: 0;
+}
+
+.map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.map-header h3 {
+    color: #102a43;
+    font-size: 19px;
+}
+
+.map-header p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.map-status {
+    background: #e5f7ef;
+    color: #07866e;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+#map {
+    width: 100%;
+    height: 510px;
+    border-radius: 13px;
+    z-index: 1;
+}
+
+.map-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 15px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* =========================
+   STATIONS SECTION
+========================= */
+
+.stations-section {
+    margin-top: 35px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.section-heading h2 {
+    margin-bottom: 7px;
+}
+
+.station-count {
+    background: #e0f7ed;
+    color: #087e68;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   STATION CARDS
+========================= */
+
+.stations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.station {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #e9eef4;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.035);
+    transition: 0.3s;
+    min-width: 0;
+}
+
+.station:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+    border-color: #b7e7d9;
+}
+
+.station-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
+}
+
+.station-icon {
+    width: 45px;
+    height: 45px;
+    background: #e0f7ed;
+    color: #087e68;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.station h3 {
+    font-size: 17px;
+    color: #102a43;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.station-address {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 19px;
+    line-height: 1.6;
+}
+
+.available,
+.unavailable {
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.available {
+    background: #e0f7ed;
+    color: #07866e;
+}
+
+.unavailable {
+    background: #fee8e8;
+    color: #dc3545;
+}
+
+.station-info {
+    border-top: 1px solid #edf1f5;
+    border-bottom: 1px solid #edf1f5;
+    padding: 14px 0;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 10px 0;
+    font-size: 12px;
+}
+
+.info-item span {
+    color: #64748b;
+}
+
+.info-item strong {
+    color: #102a43;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.station-score {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 12px;
+}
+
+.station-score span {
+    color: #64748b;
+}
+
+.station-score strong {
+    color: #087e68;
+}
+
+.empty-stations {
+    background: white;
+    border-radius: 13px;
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+    grid-column: 1 / -1;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    background: #102a43;
+    color: #cbd5e1;
+    padding: 23px;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 50px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1050px) {
+
+    .dashboard-grid {
+        grid-template-columns: 290px minmax(0, 1fr);
+    }
+
+    .stations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 17px 20px;
+    }
+
+    .header-content {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+    }
+
+    .main-container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .welcome-section h2 {
+        font-size: 22px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        order: 1;
+    }
+
+    .map-panel {
+        order: 2;
+    }
+
+    #map {
+        height: 380px;
+    }
+
+    .stations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .map-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .header-label {
+        font-size: 11px;
+    }
+
+    .map-status {
+        font-size: 10px;
+    }
+
+    #map {
+        height: 320px;
+    }
+
+    .station {
+        padding: 17px;
+    }
+
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.add-station-btn,
+.admin-login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.add-station-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.add-station-btn:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+}
+
+.admin-login-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.admin-login-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+    .header-actions {
+        justify-content: center;
+    }
+}
+
+/* HEADER MORE MENU */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-menu {
+    position: relative;
+}
+
+.more-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 17px;
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.more-btn:hover {
+    background: #e2e8f0;
+}
+
+.more-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 230px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    padding: 8px;
+    z-index: 2000;
+}
+
+.more-dropdown.show {
+    display: block;
+}
+
+.more-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    color: #1e293b;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.more-dropdown a:hover {
+    background: #f1f5f9;
+}
+
+@media (max-width: 650px) {
+    .header-right {
+        gap: 10px;
+    }
+}
+
+/* SUBMIT STATION PAGE */
+
+.submit-container {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.submit-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.submit-header h1 {
+    color: #12372a;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.submit-header p {
+    color: #777;
+    font-size: 15px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #263b32;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce5df;
+    border-radius: 9px;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #16a36a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 106, 0.12);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #16a36a;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #108052;
+    transform: translateY(-2px);
+}
+
+.submit-note {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-top: 22px;
+    line-height: 1.6;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #16a36a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.flash-message {
+    padding: 12px;
+    background: #e7f8ef;
+    color: #137647;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .submit-container {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+
+    .submit-header h1 {
+        font-size: 23px;
+    }
+}
+
+/* ADMIN LOGIN PAGE */
+
+.admin-login-container {
+    max-width: 430px;
+    margin: 90px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.09);
+    text-align: center;
+}
+
+.admin-login-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.admin-login-container h1 {
+    font-size: 25px;
+    color: #12372a;
+    margin-bottom: 12px;
+}
+
+.admin-login-description {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.admin-login-container .form-group {
+    text-align: left;
+}
+
+.admin-login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #16a36a;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-login-btn:hover {
+    background: #108052;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 500px) {
+    .admin-login-container {
+        margin: 40px 15px;
+        padding: 25px;
+    }
+}
+
+/* ADMIN DASHBOARD */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+    color: #12372a;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #777;
+}
+
+.logout-btn {
+    background: #e74c3c;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    padding: 25px;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.stat-card h3 {
+    color: #666;
+    font-size: 16px;
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.pending-card p {
+    color: #e69b22;
+}
+
+.approved-card p {
+    color: #16a36a;
+}
+
+.rejected-card p {
+    color: #e74c3c;
+}
+
+.dashboard-section {
+    margin-bottom: 45px;
+}
+
+.dashboard-section h2 {
+    color: #12372a;
+    margin-bottom: 22px;
+}
+
+.station-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.admin-station-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.admin-station-card h3 {
+    color: #12372a;
+    margin-bottom: 15px;
+}
+
+.admin-station-card p {
+    color: #666;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.admin-station-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.station-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.station-actions form {
+    flex: 1;
+}
+
+.station-actions button {
+    width: 100%;
+    padding: 11px 8px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.approve-btn {
+    background: #16a36a;
+}
+
+.approve-btn:hover {
+    background: #108052;
+}
+
+.reject-btn {
+    background: #e74c3c;
+}
+
+.reject-btn:hover {
+    background: #c0392b;
+}
+
+.empty-message {
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    color: #777;
+    text-align: center;
+}
+
+.status-approved,
+.status-rejected {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.status-approved {
+    background: #e4f7ed;
+    color: #13834f;
+}
+
+.status-rejected {
+    background: #fde9e7;
+    color: #c0392b;
+}
+
+.dashboard-back-link {
+    display: inline-block;
+    margin: 20px 0;
+    color: #16a36a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 650px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+    }
+
+    .station-actions {
+        flex-direction: column;
+    }
+}
+
+/* CHARGING COST CALCULATOR */
+
+.calculator-section {
+    margin-top: 45px;
+    margin-bottom: 45px;
+}
+
+.calculator-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8edf2;
+}
+
+.calculator-description h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.calculator-description p {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.calculator-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.calculator-fields .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.calculator-fields label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.calculator-fields input,
+.calculator-fields select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce3ea;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.calculator-fields input:focus,
+.calculator-fields select:focus {
+    outline: none;
+    border-color: #16a36a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 106, 0.1);
+}
+
+.calculator-price {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+    padding: 25px;
+    background: #f4f8f6;
+    border-radius: 14px;
+}
+
+.calculator-price span {
+    display: block;
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.calculator-price strong {
+    font-size: 21px;
+    color: #334155;
+}
+
+.calculator-price h2 {
+    color: #16a36a;
+    font-size: 28px;
+    margin: 0;
+}
+
+.calculator-note {
+    margin-top: 18px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .calculator-fields,
+    .calculator-price {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-card {
+        padding: 20px;
+    }
+}
+
+/* =====================================
+   MODERN EV CHARGING CALCULATOR
+===================================== */
+
+.calculator-section {
+    margin: 55px 0;
+}
+
+.calculator-badge {
+    background: #eaf8ef;
+    color: #16834a;
+    padding: 11px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.modern-calculator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 25px;
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+}
+
+/* INPUT PANEL */
+
+.calculator-input-panel {
+    padding: 15px;
+}
+
+.calculator-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.calculator-main-icon {
+    width: 55px;
+    height: 55px;
+    background: #e9f9ef;
+    color: #16a34a;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.calculator-title h3 {
+    font-size: 20px;
+    color: #172b45;
+    margin: 0 0 6px;
+}
+
+.calculator-title p {
+    color: #8491a3;
+    font-size: 13px;
+    margin: 0;
+}
+
+.calculator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.calculator-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.calculator-form label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #26374b;
+}
+
+.calculator-form label span {
+    margin-right: 5px;
+}
+
+.calculator-form select,
+.calculator-form input {
+    width: 100%;
+    height: 53px;
+    border: 1px solid #dfe6ee;
+    border-radius: 12px;
+    padding: 0 15px;
+    background: #f8fafc;
+    color: #26374b;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.calculator-form select:focus,
+.calculator-form input:focus {
+    border-color: #16a34a;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.10);
+}
+
+.input-with-unit {
+    position: relative;
+}
+
+.input-with-unit input {
+    padding-right: 65px;
+}
+
+.input-with-unit span {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #16a34a;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.calculator-form small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.calculator-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    background: #f0fdf4;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.calculator-tip span {
+    font-size: 20px;
+}
+
+.calculator-tip p {
+    color: #47715a;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.calculator-reset {
+    margin-top: 22px;
+    background: #f1f5f9;
+    border: none;
+    color: #526174;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.calculator-reset:hover {
+    background: #e2e8f0;
+    color: #172b45;
+}
+
+
+/* RESULT PANEL */
+
+.calculator-result-panel {
+    background: linear-gradient(145deg, #102d40, #174c43);
+    border-radius: 19px;
+    padding: 30px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.result-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result-label {
+    color: #9ed9bd;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+}
+
+.result-top h3 {
+    font-size: 21px;
+    margin: 10px 0 0;
+}
+
+.result-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.total-price-display {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 35px 0;
+}
+
+.total-price-display h2 {
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 800;
+    margin: 0;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.total-price-display span {
+    color: #a9c9bc;
+    font-size: 14px;
+}
+
+.result-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+    margin-bottom: 25px;
+}
+
+.result-details {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.result-detail {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.detail-icon {
+    width: 42px;
+    height: 42px;
+    background: rgba(255,255,255,0.11);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.result-detail div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.result-detail span {
+    color: #a9c9bc;
+    font-size: 12px;
+}
+
+.result-detail strong {
+    color: #ffffff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.result-message {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 11px;
+    padding: 13px;
+    color: #d4f5e2;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 28px;
+}
+
+.calculator-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: auto;
+    padding-top: 20px;
+    padding-bottom: 2px;
+    color: #a9c9bc;
+    font-size: 10px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .modern-calculator {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .calculator-input-panel {
+        padding: 5px;
+    }
+
+    .calculator-result-panel {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .calculator-section {
+        margin: 35px 0;
+    }
+
+    .calculator-badge {
+        display: none;
+    }
+
+    .modern-calculator {
+        padding: 12px;
+        border-radius: 16px;
+        gap: 18px;
+    }
+
+    .calculator-result-panel {
+        padding: 22px 17px;
+    }
+
+    .calculator-title h3 {
+        font-size: 17px;
+    }
+
+    .total-price-display h2 {
+        font-size: 34px;
+    }
+
+    .calculator-bottom {
+        font-size: 9px;
+    }
+
+}

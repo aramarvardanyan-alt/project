@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ադմինի վահանակ | EV Charging</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>⚡ EV Charging Admin</h1>
+            <p>Կայանների կառավարման վահանակ</p>
+        </div>
+
+        <a href="{{ url_for('admin_logout') }}"
+           class="logout-btn">Ելք</a>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card pending-card">
+            <h3>Սպասող</h3>
+            <p>{{ pending|length }}</p>
+        </div>
+
+        <div class="stat-card approved-card">
+            <h3>Հաստատված</h3>
+            <p>{{ approved|length }}</p>
+        </div>
+
+        <div class="stat-card rejected-card">
+            <h3>Մերժված</h3>
+            <p>{{ rejected|length }}</p>
+        </div>
+
+    </div>
+
+    <section class="dashboard-section">
+
+        <h2>🕒 Նոր առաջարկված կայաններ</h2>
+
+        {% if pending %}
+
+            <div class="station-grid">
+
+                {% for station in pending %}
+
+                    <div class="admin-station-card">
+
+                        {% if station.image %}
+                            <img
+                                src="{{ url_for('static', filename='uploads/' + station.image) }}"
+                                alt="Կայանի նկար"
+                                class="admin-station-image">
+                        {% endif %}
+
+                        <h3>{{ station.name }}</h3>
+
+                        <p><strong>Հասցե:</strong> {{ station.address }}</p>
+                        <p><strong>Հզորություն:</strong> {{ station.power }} kW</p>
+                        <p><strong>Գին:</strong> {{ station.price }} դրամ/kWh</p>
+                        <p><strong>Միակցիչ:</strong> {{ station.connector }}</p>
+
+                        <p>
+                            <strong>Կոորդինատներ:</strong>
+                            {{ station.lat }}, {{ station.lon }}
+                        </p>
+
+                        <p>
+                            <strong>Կարգավիճակ:</strong>
+                            {% if station.available %}
+                                Հասանելի է
+                            {% else %}
+                                Անհասանելի է
+                            {% endif %}
+                        </p>
+
+                        <div class="station-actions">
+
+                            <form method="POST"
+                                  action="{{ url_for('approve_station', station_id=station.id) }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button type="submit"
+                                        class="approve-btn">
+                                    ✓ Հաստատել
+                                </button>
+
+                            </form>
+
+                            <form method="POST"
+                                  action="{{ url_for('reject_station', station_id=station.id) }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button type="submit"
+                                        class="reject-btn">
+                                    ✕ Մերժել
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="empty-message">
+                Այս պահին հաստատման սպասող կայաններ չկան։
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <section class="dashboard-section">
+
+        <h2>✓ Հաստատված կայաններ</h2>
+
+        {% if approved %}
+
+            <div class="station-grid">
+
+                {% for station in approved %}
+
+                    <div class="admin-station-card approved-item">
+
+                        <h3>{{ station.name }}</h3>
+
+                        <p>{{ station.address }}</p>
+
+                        <span class="status-approved">
+                            Հաստատված
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="empty-message">
+                Հաստատված կայաններ դեռ չկան։
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <section class="dashboard-section">
+
+        <h2>✕ Մերժված կայաններ</h2>
+
+        {% if rejected %}
+
+            <div class="station-grid">
+
+                {% for station in rejected %}
+
+                    <div class="admin-station-card rejected-item">
+
+                        <h3>{{ station.name }}</h3>
+
+                        <p>{{ station.address }}</p>
+
+                        <span class="status-rejected">
+                            Մերժված
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="empty-message">
+                Մերժված կայաններ չկան։
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <a href="/" class="dashboard-back-link">
+        ← Վերադառնալ գլխավոր էջ
+    </a>
+
+</div>
+
+</body>
+</html>

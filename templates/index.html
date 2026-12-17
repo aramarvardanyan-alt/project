@@ -1,0 +1,999 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EV Charging System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+    <div class="header-content">
+
+        <div class="logo">
+            <span class="logo-icon">⚡</span>
+            <div>
+                <h1>EV Charging</h1>
+                <p>Smart Charging Station Finder</p>
+            </div>
+        </div>
+
+        <!-- MORE MENU -->
+
+        <div class="header-right">
+
+            <div class="header-menu">
+
+                <button type="button"
+                        id="moreButton"
+                        class="more-btn"
+                        aria-expanded="false"
+                        aria-controls="moreDropdown">
+
+                    ☰ Ավելին
+                    <span id="menuArrow">⌄</span>
+
+                </button>
+
+                <div id="moreDropdown" class="more-dropdown">
+
+                    <a href="{{ url_for('submit_station') }}">
+                        <span>➕</span>
+                        Ավելացնել կայան
+                    </a>
+
+                    <a href="{{ url_for('admin_login') }}">
+                        <span>🔐</span>
+                        Ադմինի մուտք
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="header-label">
+                <span class="online-dot"></span>
+                Smart EV System
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-container">
+
+    <section class="welcome-section">
+        <div>
+            <p class="welcome-label">WELCOME TO EV CHARGING</p>
+
+            <h2>Գտիր քեզ հարմար լիցքավորման կայանը</h2>
+
+            <p class="welcome-description">
+                Ընտրիր քո գտնվելու վայրը և գտիր ամենամոտ
+                ու օպտիմալ լիցքավորման կայանը։
+            </p>
+        </div>
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon green">⚡</div>
+            <div>
+                <p>Ընդհանուր կայաններ</p>
+                <h3>{{ count }}</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">📍</div>
+            <div>
+                <p>Կայանների որոնում</p>
+                <h3>Smart Search</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">🚗</div>
+            <div>
+                <p>Երթուղու կառուցում</p>
+                <h3>Navigation</h3>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- MAP AND SIDEBAR -->
+
+    <section class="dashboard-grid">
+
+        <!-- LEFT SIDEBAR -->
+
+        <div class="sidebar">
+
+            <div class="panel-title">
+                <div>
+                    <h3>📍 Տեղադրություն</h3>
+                    <p>Ընտրիր քո գտնվելու վայրը</p>
+                </div>
+            </div>
+
+            <div class="map-controls">
+
+                <button type="button" id="myLocation" class="location-btn">
+                    📍 Իմ գտնվելու վայրը
+                </button>
+
+                <button type="button" id="clearRoute" class="clear-btn">
+                    ✕ Մաքրել երթուղին
+                </button>
+
+            </div>
+
+            <div class="hint-box">
+                <span>💡</span>
+                <p>
+                    Կարող ես սեղմել քարտեզի ցանկացած կետի վրա՝
+                    քո գտնվելու վայրը ընտրելու համար։
+                </p>
+            </div>
+
+
+            <!-- NEAREST STATION -->
+
+            <div id="nearestStation" class="nearest-card">
+
+                <div class="nearest-heading">
+                    <span>⚡</span>
+                    <h3>Մոտակա կայան</h3>
+                </div>
+
+                <p>Ընտրիր քո գտնվելու վայրը քարտեզի վրա։</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT MAP -->
+
+        <div class="map-panel">
+
+            <div class="map-header">
+                <div>
+                    <h3>Լիցքավորման կայանների քարտեզ</h3>
+                    <p>Հետևիր կայանների տեղադրությանը</p>
+                </div>
+
+                <span class="map-status">
+                    <span class="online-dot"></span>
+                    Live Map
+                </span>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="map-footer">
+                <span>🟢 Լիցքավորման կայաններ</span>
+                <span>📍 Ձեր գտնվելու վայրը</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATIONS -->
+
+    <section class="stations-section">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="welcome-label">CHARGING NETWORK</p>
+                <h2>Լիցքավորման կայաններ</h2>
+                <p>Մեր համակարգում առկա լիցքավորման կայանները</p>
+            </div>
+
+            <div class="station-count">
+                ⚡ {{ count }} կայան
+            </div>
+
+        </div>
+
+
+        <div class="stations-grid">
+
+            {% for station in stations %}
+
+            <div class="station">
+
+                <div class="station-top">
+                    <div class="station-icon">⚡</div>
+
+                    {% if station.available %}
+                        <span class="available">Հասանելի է</span>
+                    {% else %}
+                        <span class="unavailable">Զբաղված է</span>
+                    {% endif %}
+                </div>
+
+                <h3>{{ station.name }}</h3>
+
+                <p class="station-address">
+                    📍 {{ station.address }}
+                </p>
+
+                <div class="station-info">
+
+                    <div class="info-item">
+                        <span>⚡ Հզորություն</span>
+                        <strong>{{ station.power }} կՎտ</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>💰 Գին</span>
+                        <strong>{{ station.price }} դրամ</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>🔌 Միակցիչ</span>
+                        <strong>{{ station.connector }}</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>📏 Հեռավորություն</span>
+                        <strong>{{ station.distance }} կմ</strong>
+                    </div>
+
+                </div>
+
+                <div class="station-score">
+                    <span>⭐ Գնահատական</span>
+                    <strong>{{ station.score }} միավոր</strong>
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-stations">
+                Այս պահին լիցքավորման կայաններ չեն գտնվել։
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- CHARGING COST CALCULATOR -->
+
+
+<!-- MODERN CHARGING CALCULATOR -->
+
+<section class="calculator-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="welcome-label">SMART EV TOOLS</p>
+            <h2>Լիցքավորման հաշվիչ</h2>
+            <p>Պլանավորիր լիցքավորումը և նախապես հաշվիր ծախսերը։</p>
+        </div>
+
+        <div class="calculator-badge">
+            ⚡ Smart Calculator
+        </div>
+    </div>
+
+    <div class="modern-calculator">
+
+        <!-- LEFT SIDE -->
+
+        <div class="calculator-input-panel">
+
+            <div class="calculator-title">
+                <div class="calculator-main-icon">⚡</div>
+                <div>
+                    <h3>Լիցքավորման տվյալներ</h3>
+                    <p>Մուտքագրիր անհրաժեշտ տվյալները</p>
+                </div>
+            </div>
+
+            <div class="calculator-form">
+
+                <div class="form-group">
+                    <label for="calculatorStation">
+                        <span>📍</span> Լիցքավորման կայան
+                    </label>
+
+                    <select id="calculatorStation">
+                        <option value="">Ընտրիր կայանը</option>
+
+                        {% for station in stations %}
+                        <option
+                            value="{{ station.id }}"
+                            data-price="{{ station.price }}"
+                            {% if not station.available %}disabled{% endif %}>
+                            {{ station.name }} — {{ station.price }} դրամ/kWh
+                            {% if not station.available %}(Անհասանելի){% endif %}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="energyAmount">
+                        <span>🔋</span> Անհրաժեշտ էներգիա
+                    </label>
+
+                    <div class="input-with-unit">
+                        <input
+                            type="number"
+                            id="energyAmount"
+                            min="0.1"
+                            max="1000"
+                            step="0.1"
+                            placeholder="Օրինակ՝ 40">
+                        <span>kWh</span>
+                    </div>
+
+                    <small>Մուտքագրիր անհրաժեշտ էներգիայի քանակը</small>
+                </div>
+
+            </div>
+
+            <div class="calculator-tip">
+                <span>💡</span>
+                <p>
+                    Ընտրիր լիցքավորման կայանը և նշիր անհրաժեշտ
+                    էներգիայի քանակը՝ ընդհանուր արժեքը հաշվարկելու համար։
+                </p>
+            </div>
+
+            <button type="button" id="resetCalculator" class="calculator-reset">
+                ↻ Մաքրել տվյալները
+            </button>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="calculator-result-panel">
+
+            <div class="result-top">
+                <div>
+                    <span class="result-label">ՔՈ ԼԻՑՔԱՎՈՐՄԱՆ ԱՐԴՅՈՒՆՔԸ</span>
+                    <h3>Ընդհանուր արժեք</h3>
+                </div>
+
+                <div class="result-icon">💰</div>
+            </div>
+
+            <div class="total-price-display">
+                <h2 id="totalPrice">0</h2>
+                <span>ՀՀ դրամ</span>
+            </div>
+
+            <div class="result-divider"></div>
+
+            <div class="result-details">
+
+                <div class="result-detail">
+                    <div class="detail-icon">⚡</div>
+                    <div>
+                        <span>Մեկ kWh-ի արժեքը</span>
+                        <strong id="unitPrice">—</strong>
+                    </div>
+                </div>
+
+                <div class="result-detail">
+                    <div class="detail-icon">🔋</div>
+                    <div>
+                        <span>Անհրաժեշտ էներգիա</span>
+                        <strong id="resultEnergy">0 kWh</strong>
+                    </div>
+                </div>
+
+                <div class="result-detail">
+                    <div class="detail-icon">📍</div>
+                    <div>
+                        <span>Ընտրված կայան</span>
+                        <strong id="resultStation">Ընտրված չէ</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="result-message" id="calculatorMessage">
+                Ընտրիր կայանը և մուտքագրիր էներգիայի քանակը։
+            </div>
+
+            <div class="calculator-bottom">
+                <span>⚡ EV Charging System</span>
+                <span>Smart Energy Calculator</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <p>⚡ EV Charging System | Smart Electric Mobility</p>
+</footer>
+
+
+<!-- MAP DATA -->
+
+<script id="map-data" type="application/json">
+{
+    "userLat": {{ user_lat | tojson }},
+    "userLon": {{ user_lon | tojson }},
+    "stations": {{ stations | tojson }}
+}
+</script>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // CHARGING COST CALCULATOR
+
+    // MODERN CHARGING COST CALCULATOR
+
+    const calculatorStation =
+        document.getElementById("calculatorStation");
+
+    const energyAmount =
+        document.getElementById("energyAmount");
+
+    const unitPrice =
+        document.getElementById("unitPrice");
+
+    const totalPrice =
+        document.getElementById("totalPrice");
+
+    const resultEnergy =
+        document.getElementById("resultEnergy");
+
+    const resultStation =
+        document.getElementById("resultStation");
+
+    const calculatorMessage =
+        document.getElementById("calculatorMessage");
+
+    const resetCalculator =
+        document.getElementById("resetCalculator");
+
+
+    function calculateChargingCost() {
+
+        const selectedOption =
+            calculatorStation.options[
+                calculatorStation.selectedIndex
+            ];
+
+        const price = Number(selectedOption.dataset.price);
+        const energy = Number(energyAmount.value);
+
+        const validStation =
+            calculatorStation.value !== "" &&
+            Number.isFinite(price) &&
+            price > 0 &&
+            !selectedOption.disabled;
+
+        const validEnergy =
+            energyAmount.value.trim() !== "" &&
+            Number.isFinite(energy) &&
+            energy > 0 &&
+            energy <= 1000;
+
+        if (validStation) {
+
+            unitPrice.textContent =
+                price.toLocaleString("hy-AM") + " դրամ";
+
+            resultStation.textContent =
+                selectedOption.textContent.split("—")[0].trim();
+
+        } else {
+
+            unitPrice.textContent = "—";
+            resultStation.textContent = "Ընտրված չէ";
+
+        }
+
+        if (validEnergy) {
+            resultEnergy.textContent = energy + " kWh";
+        } else {
+            resultEnergy.textContent = "0 kWh";
+        }
+
+        if (!validStation || !validEnergy) {
+
+            totalPrice.textContent = "0";
+
+            if (energyAmount.value !== "" && !validEnergy) {
+                calculatorMessage.textContent =
+                    "Մուտքագրիր ճիշտ էներգիայի քանակ՝ 0-ից մեծ և առավելագույնը 1000 kWh։";
+            } else if (!validStation) {
+                calculatorMessage.textContent =
+                    "Ընտրիր հասանելի լիցքավորման կայանը։";
+            } else {
+                calculatorMessage.textContent =
+                    "Մուտքագրիր անհրաժեշտ էներգիայի քանակը։";
+            }
+
+            return;
+        }
+
+        const total = price * energy;
+
+        totalPrice.textContent =
+            total.toLocaleString("hy-AM", {
+                maximumFractionDigits: 2
+            });
+
+        calculatorMessage.textContent =
+            "✓ " + energy + " kWh լիցքավորման արժեքը " +
+            total.toLocaleString("hy-AM", {
+                maximumFractionDigits: 2
+            }) + " դրամ է։";
+
+    }
+
+
+    calculatorStation.addEventListener(
+        "change",
+        calculateChargingCost
+    );
+
+    energyAmount.addEventListener(
+        "input",
+        calculateChargingCost
+    );
+
+
+    resetCalculator.addEventListener("click", function() {
+
+        calculatorStation.value = "";
+        energyAmount.value = "";
+
+        calculateChargingCost();
+
+    });
+
+    calculateChargingCost();
+
+
+    // MORE MENU
+
+    const moreButton = document.getElementById("moreButton");
+    const moreDropdown = document.getElementById("moreDropdown");
+    const menuArrow = document.getElementById("menuArrow");
+
+    moreButton.addEventListener("click", function () {
+
+        const isOpen = moreDropdown.classList.toggle("show");
+
+        moreButton.setAttribute("aria-expanded", isOpen);
+        menuArrow.textContent = isOpen ? "⌃" : "⌄";
+
+    });
+
+    document.addEventListener("click", function (event) {
+
+        if (!event.target.closest(".header-menu")) {
+
+            moreDropdown.classList.remove("show");
+            moreButton.setAttribute("aria-expanded", "false");
+            menuArrow.textContent = "⌄";
+
+        }
+
+    });
+
+    // MAP
+
+    const data = JSON.parse(
+        document.getElementById("map-data").textContent
+    );
+
+    const stations = data.stations || [];
+
+    let userLat = Number(data.userLat);
+    let userLon = Number(data.userLon);
+
+    if (!Number.isFinite(userLat) ||
+        !Number.isFinite(userLon)) {
+
+        userLat = 40.1792;
+        userLon = 44.4991;
+
+    }
+
+    const map = L.map("map").setView(
+        [userLat, userLon], 13
+    );
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+    const userMarker = L.marker(
+        [userLat, userLon]
+    ).addTo(map);
+
+    userMarker.bindPopup("📍 Ձեր գտնվելու վայրը");
+
+    let routeLayer = null;
+    let nearestMarker = null;
+    let selectedStation = null;
+
+    function distanceKm(lat1, lon1, lat2, lon2) {
+
+        const R = 6371;
+
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+
+        const a =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos(lat1 * Math.PI / 180) *
+            Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) ** 2;
+
+        return 2 * R * Math.atan2(
+            Math.sqrt(a),
+            Math.sqrt(1 - a)
+        );
+
+    }
+
+    stations.forEach(function(station) {
+
+        const marker = L.marker([
+            station.lat,
+            station.lon
+        ]).addTo(map);
+
+        marker.bindPopup(`
+            <b>${station.name}</b><br>
+            Հասցե՝ ${station.address}<br>
+            Հզորություն՝ ${station.power} կՎտ<br>
+            Գին՝ ${station.price} դրամ<br>
+            Միակցիչ՝ ${station.connector}<br>
+            Հասանելիություն՝
+            ${station.available ? "Հասանելի է" : "Հասանելի չէ"}<br>
+            Գնահատական՝ ${station.score} միավոր
+        `);
+
+    });
+
+    function findNearestStation() {
+
+        const availableStations = stations.filter(
+            station => station.available
+        );
+
+        const candidates = availableStations.length
+            ? availableStations
+            : stations;
+
+        if (candidates.length === 0) {
+
+            document.getElementById("nearestStation").innerHTML =
+                "<h3>Կայաններ չեն գտնվել</h3>";
+
+            selectedStation = null;
+            return;
+
+        }
+
+        const nearest = candidates
+            .map(station => ({
+                ...station,
+
+                currentDistance: distanceKm(
+                    userLat,
+                    userLon,
+                    station.lat,
+                    station.lon
+                )
+
+            }))
+            .sort((a, b) =>
+                a.currentDistance - b.currentDistance
+            )[0];
+
+        selectedStation = nearest;
+
+        if (nearestMarker) {
+            map.removeLayer(nearestMarker);
+        }
+
+        nearestMarker = L.circleMarker(
+            [nearest.lat, nearest.lon],
+            {
+                radius: 13,
+                color: "#16a34a",
+                fillColor: "#22c55e",
+                fillOpacity: 1,
+                weight: 4
+            }
+        ).addTo(map);
+
+        nearestMarker.bindPopup(
+            "<b>⭐ Առաջարկվող կայան</b><br>" +
+            nearest.name
+        );
+
+        document.getElementById("nearestStation").innerHTML = `
+
+            <div class="nearest-heading">
+                <span>⚡</span>
+                <h3>${
+                    availableStations.length
+                    ? "Ամենամոտ հասանելի կայանը"
+                    : "Ամենամոտ կայանը (զբաղված)"
+                }</h3>
+            </div>
+
+            <h2>${nearest.name}</h2>
+
+            <p>📍 ${nearest.address}</p>
+
+            <p>
+                📏 Հեռավորություն՝
+                ${nearest.currentDistance.toFixed(2)} կմ
+            </p>
+
+            <p>⚡ Հզորություն՝ ${nearest.power} կՎտ</p>
+
+            <p>💰 Գին՝ ${nearest.price} դրամ</p>
+
+            <p>🔌 Միակցիչ՝ ${nearest.connector}</p>
+
+            <p>⭐ Գնահատական՝ ${nearest.score} միավոր</p>
+
+            <button type="button" id="showRoute" class="route-btn">
+                🚗 Ցույց տալ ճանապարհը
+            </button>
+
+        `;
+
+        document.getElementById("showRoute")
+            .addEventListener("click", function() {
+
+                showRoute(nearest);
+
+            });
+
+    }
+
+    async function showRoute(station) {
+
+        const button = document.getElementById("showRoute");
+
+        button.disabled = true;
+        button.textContent = "Երթուղին հաշվարկվում է...";
+
+        const url =
+            `https://router.project-osrm.org/route/v1/driving/` +
+            `${userLon},${userLat};${station.lon},${station.lat}` +
+            `?overview=full&geometries=geojson`;
+
+        try {
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Route request failed");
+            }
+
+            const result = await response.json();
+
+            if (result.code !== "Ok" ||
+                !result.routes ||
+                !result.routes.length) {
+
+                throw new Error("Route not found");
+
+            }
+
+            if (routeLayer) {
+                map.removeLayer(routeLayer);
+            }
+
+            const route = result.routes[0];
+
+            routeLayer = L.geoJSON(route.geometry, {
+
+                style: {
+                    color: "#2563eb",
+                    weight: 6,
+                    opacity: 0.85
+                }
+
+            }).addTo(map);
+
+            map.fitBounds(
+                routeLayer.getBounds(),
+                { padding: [40, 40] }
+            );
+
+            document.getElementById("nearestStation").innerHTML += `
+
+                <div class="route-info">
+                    <p>
+                        🚗 Ճանապարհի երկարություն՝
+                        ${(route.distance / 1000).toFixed(2)} կմ
+                    </p>
+
+                    <p>
+                        ⏱ Մոտավոր ժամանակ՝
+                        ${Math.round(route.duration / 60)} րոպե
+                    </p>
+                </div>
+
+            `;
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(
+                "Երթուղին հնարավոր չեղավ կառուցել։ Ստուգիր ինտերնետային կապը։"
+            );
+
+        } finally {
+
+            const currentButton =
+                document.getElementById("showRoute");
+
+            if (currentButton) {
+                currentButton.disabled = false;
+                currentButton.textContent = "🚗 Ցույց տալ ճանապարհը";
+            }
+
+        }
+
+    }
+
+    map.on("click", function(event) {
+
+        userLat = event.latlng.lat;
+        userLon = event.latlng.lng;
+
+        userMarker.setLatLng([
+            userLat,
+            userLon
+        ]);
+
+        userMarker.bindPopup(
+            "📍 Ձեր ընտրած գտնվելու վայրը"
+        );
+
+        if (routeLayer) {
+            map.removeLayer(routeLayer);
+            routeLayer = null;
+        }
+
+        findNearestStation();
+
+    });
+
+    document.getElementById("myLocation")
+        .addEventListener("click", function() {
+
+            if (!navigator.geolocation) {
+
+                alert(
+                    "Ձեր բրաուզերը չի աջակցում Geolocation-ին։"
+                );
+
+                return;
+
+            }
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    userLat = position.coords.latitude;
+                    userLon = position.coords.longitude;
+
+                    userMarker.setLatLng([
+                        userLat,
+                        userLon
+                    ]);
+
+                    map.setView([
+                        userLat,
+                        userLon
+                    ], 14);
+
+                    if (routeLayer) {
+                        map.removeLayer(routeLayer);
+                        routeLayer = null;
+                    }
+
+                    findNearestStation();
+
+                },
+
+                function(error) {
+
+                    alert(
+                        "Չհաջողվեց որոշել գտնվելու վայրը։ " +
+                        "Թույլատրիր Location հասանելիությունը։"
+                    );
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000
+                }
+
+            );
+
+        });
+
+    document.getElementById("clearRoute")
+        .addEventListener("click", function() {
+
+            if (routeLayer) {
+                map.removeLayer(routeLayer);
+                routeLayer = null;
+            }
+
+            findNearestStation();
+
+        });
+
+    findNearestStation();
+
+});
+
+</script>
+
+</body>
+</html>
